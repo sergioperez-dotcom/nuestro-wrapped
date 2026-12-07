@@ -64,6 +64,8 @@ p{margin:12px 0 0;font-size:17px;max-width:34em}
 .photo>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,3,10,.94) 0%,rgba(20,3,10,.7) 32%,rgba(20,3,10,0) 62%),linear-gradient(to bottom,rgba(20,3,10,.45),rgba(20,3,10,0) 18%);pointer-events:none}
 .photo>.txt{position:relative;z-index:1}
+.photo.toptxt{justify-content:flex-start}
+.photo.toptxt::after{background:linear-gradient(to bottom,rgba(20,3,10,.88) 0%,rgba(20,3,10,.6) 30%,rgba(20,3,10,0) 56%)}
 .vid{display:block;margin:16px auto 0;height:min(56vh,520px);aspect-ratio:464/832;max-width:100%;border-radius:18px;background:#000;object-fit:cover}
 .polaroid{position:absolute;z-index:1;top:calc(var(--top) + 58px);right:20px;width:38%;background:#fff;padding:6px 6px 22px;transform:rotate(4deg);border-radius:3px}
 .polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -249,9 +251,9 @@ canvas#fx{position:absolute;inset:0;z-index:7;pointer-events:none;width:100%;hei
   </div>
 </section>
 
-<section class="s photo" data-ui="light">
+<section class="s photo toptxt" data-ui="light">
   <img class="bg" src="fotos/p05.jpg" alt="Los dos en la playa de Colima" style="object-position:58% 50%">
-  <img class="stk abs" src="stk/flotador.png" alt="" style="top:calc(var(--top) + 56px);right:18px;--w:112px;--r:10deg">
+  <img class="stk abs" src="stk/flotador.png" alt="" style="bottom:calc(env(safe-area-inset-bottom,0px) + 84px);right:16px;--w:104px;--r:10deg">
   <div class="txt">
     <p class="k">1 de abril de 2026 · 4:00 pm · Playa de Colima</p>
     <h1>Salida a bolsa</h1>
