@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuestro Wrapped 2026</title>
+<meta name="description" content="Fer &amp; Sergio, S.A. de C.V. El informe anual de mi mejor inversión.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2a0714">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuestro Wrapped 2026">
+<meta property="og:description" content="Fer &amp; Sergio, S.A. de C.V. El informe anual de mi mejor inversión.">
+<meta property="og:image" content="https://sergioperez-dotcom.github.io/nuestro-wrapped/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sergioperez-dotcom.github.io/nuestro-wrapped/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender and playful, a gift for one person
+   IDEA the annual report of "Fer & Sergio, S.A. de C.V.", told as Wrapped-style stories, with dachshund stickers as the company mascots
+   PICTURE each story is one big thing that moves when it opens: a photo, a live clock, a line a salchicha rides, a 244-day grid
+   COLOUR wine ground, hot rose, blush and gold fields
+   TYPE Unbounded for numbers and titles + DM Sans; Caveat for the letter; Space Mono for the ticker
+   LAYOUT a phone-shaped story column; on a laptop the same column centred with arrows */
+:root{color-scheme:dark;--wine:#2a0714;--wine2:#3d0b1e;--rose:#ff3e78;--blush:#ffd6e1;--gold:#ffc94a;--paper:#fff5f7;--dark:#1d0510;--white:#fff;--top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#12030a;color:var(--white);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;width:100%;height:100%;max-width:520px;overflow:hidden;background:var(--wine)}
+@media(min-width:700px) and (min-height:720px){.stage{height:min(100% - 32px,900px);border-radius:28px;border:1px solid #4a1426}}
+.bars{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;gap:3px;padding:calc(var(--top) + 10px) 14px 0;pointer-events:none}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);transition:background .3s}
+.bars i.on{background:#fff}
+.dark-ui .bars i{background:rgba(29,5,16,.22)}
+.dark-ui .bars i.on{background:var(--dark)}
+#pdog{position:absolute;z-index:5;top:calc(var(--top) + 15px);left:0;width:34px;pointer-events:none;transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding:calc(var(--top) + 48px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 84px) max(22px,env(safe-area-inset-left,0px))}
+.wine{background:var(--wine)}
+.rose{background:var(--rose);color:var(--dark)}
+.blush{background:var(--blush);color:var(--dark)}
+.gold{background:var(--gold);color:var(--dark)}
+.paper{background:var(--paper);color:#3a0d1d}
+h1,h2,.big{font-family:Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,12vw,58px);font-weight:800}
+h2{font-size:clamp(26px,7.4vw,36px);font-weight:700}
+.big{font-size:clamp(64px,22vw,112px);font-weight:800;font-variant-numeric:tabular-nums}
+.k{font-weight:500;font-size:15px;opacity:.85;margin:0 0 10px}
+p{margin:12px 0 0;font-size:17px;max-width:34em}
+.grow{flex:1;min-height:12px}
+.note{font-size:14px;opacity:.75}
+.mono{font-family:"Space Mono",monospace}
+/* stickers */
+.stk{display:block;width:var(--w,130px);height:auto;margin:14px auto 0;transform:rotate(var(--r,0deg));pointer-events:none;flex:none}
+.stk.r{margin-right:2px;margin-left:auto}
+.stk.abs{position:absolute;z-index:2;margin:0}
+/* photo stories */
+.photo{color:#fff;background:#000;justify-content:flex-end;overflow:hidden}
+.photo>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,3,10,.94) 0%,rgba(20,3,10,.7) 32%,rgba(20,3,10,0) 62%),linear-gradient(to bottom,rgba(20,3,10,.45),rgba(20,3,10,0) 18%);pointer-events:none}
+.photo>.txt{position:relative;z-index:1}
+.vid{display:block;margin:16px auto 0;height:min(56vh,520px);aspect-ratio:464/832;max-width:100%;border-radius:18px;background:#000;object-fit:cover}
+.polaroid{position:absolute;z-index:1;top:calc(var(--top) + 58px);right:20px;width:38%;background:#fff;padding:6px 6px 22px;transform:rotate(4deg);border-radius:3px}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.polaroid span{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:600 15px Caveat,cursive;color:#3a0d1d}
+/* cover */
+.ticker{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);overflow:hidden;border-block:1px solid rgba(255,255,255,.25);padding-block:8px;white-space:nowrap;font-size:13px}
+.ticker div{display:inline-block;animation:tick 38s linear infinite;padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* clock */
+.clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.clock div{background:var(--wine2);border-radius:18px;padding:16px 14px}
+.clock div:first-child{grid-column:1/-1;background:var(--rose);color:var(--dark)}
+.clock b{display:block;font:800 clamp(40px,13vw,64px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.clock span{font-size:15px;font-weight:500}
+.clock div:last-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between}
+/* charts */
+.fig{position:relative;flex:1;min-height:220px;margin-top:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:500 13px "DM Sans",sans-serif;fill:var(--dark)}
+.runner{position:absolute;left:0;top:0;width:92px;pointer-events:none;will-change:transform}
+.heat{margin-top:18px;display:grid;gap:4px}
+.heat .row{display:grid;grid-template-columns:34px repeat(31,minmax(0,1fr));gap:2px;align-items:center}
+.heat .row b{font-size:13px;font-weight:500}
+.heat i{aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,.07)}
+.heat i.top{outline:2px solid var(--gold);outline-offset:1px}
+.split{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:18px;font-weight:700}
+.split div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.cards{display:grid;gap:10px;margin-top:18px}
+.card{border-radius:18px;padding:14px 16px;background:var(--wine2)}
+.rose .card{background:rgba(42,7,20,.12)}
+.card b{font-family:Unbounded,sans-serif;font-size:22px;display:block;line-height:1.1}
+.rows{margin-top:16px;display:grid;gap:7px}
+.rowbar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.rowbar .t{height:22px;border-radius:6px;background:rgba(29,5,16,.1);overflow:hidden}
+.rowbar .t i{display:block;height:100%;background:var(--rose);border-radius:6px}
+.rowbar em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.hours{display:flex;align-items:flex-end;gap:3px;height:180px;margin-top:22px}
+.hours div{flex:1;background:rgba(255,255,255,.22);border-radius:4px 4px 0 0}
+.hours div.pk{background:var(--gold)}
+.hlab{display:flex;justify-content:space-between;font-size:13px;opacity:.75;margin-top:6px}
+.stmt{margin-top:16px;border-top:2px solid var(--dark)}
+.stmt div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid rgba(29,5,16,.25)}
+.stmt b{font:700 18px Unbounded,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.stmt small{grid-column:1/-1;font-size:14px;opacity:.75}
+/* collages */
+.coll{flex:1;display:grid;gap:8px;margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:420px}
+.coll figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.coll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coll figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;background:linear-gradient(transparent,rgba(20,3,10,.88));color:#fff;font-size:13px;line-height:1.25}
+.coll figcaption b{display:block;font-size:14px}
+.coll .wide{grid-column:1/-1}
+/* map */
+.map{position:relative;flex:1;min-height:300px;margin-top:10px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:500 13px "DM Sans",sans-serif;fill:#fff;paint-order:stroke;stroke:var(--wine);stroke-width:4px}
+/* letter */
+.letter{font:500 clamp(21px,5.6vw,25px)/1.32 Caveat,cursive;margin-top:10px}
+.letter p{font-size:inherit;margin:0 0 12px}
+.sign{text-align:right;font-weight:700;font-size:clamp(26px,7vw,32px)}
+/* contract */
+.clause{background:rgba(255,255,255,.55);border-radius:16px;padding:14px 16px;margin-top:16px;font-size:15px}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btns button{font:700 17px "DM Sans",sans-serif;min-height:54px;border-radius:999px;border:2px solid var(--dark);background:var(--dark);color:#fff;cursor:pointer}
+.btns button+button{background:transparent;color:var(--dark)}
+.btns button:active{transform:scale(.98)}
+.btns button:focus-visible,.nav:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.done{display:none}
+.signed .done{display:block}
+.signed .btns,.signed .pre{display:none}
+.stamp{display:inline-block;border:3px solid #0c7a4b;color:#0c7a4b;border-radius:10px;padding:6px 12px;font:800 18px Unbounded,sans-serif;transform:rotate(-5deg);margin-top:16px}
+.finalwrap{position:relative;margin-top:14px}
+.final{border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:44vh;width:100%}
+.final img{width:100%;height:100%;object-fit:cover;display:block}
+.nav{position:absolute;z-index:6;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,3,10,.35);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.nav.prev{left:18px}.nav.next{right:18px}
+.dark-ui .nav{border-color:rgba(29,5,16,.35);background:rgba(255,255,255,.35);color:var(--dark)}
+.nav[hidden]{display:none}
+canvas#fx{position:absolute;inset:0;z-index:7;pointer-events:none;width:100%;height:100%}
+
+/* motion: only when script adds .anim (it skips it under reduced motion); each story plays when it becomes .on */
+.anim .stk{opacity:0}
+.anim .on .stk{animation:pop .8s cubic-bezier(.34,1.56,.64,1) var(--dl,.45s) both}
+.anim .on .stk.bob{animation:pop .8s cubic-bezier(.34,1.56,.64,1) .3s both,bob 3.2s ease-in-out 1.2s infinite}
+.anim .on .stk.walk{animation:walk 1.4s cubic-bezier(.2,.8,.2,1) 1s both}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(calc(var(--r,0deg) - 24deg))}100%{opacity:1;transform:scale(1) rotate(var(--r,0deg))}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 3deg))}}
+@keyframes walk{0%{opacity:0;transform:translateX(-110%)}100%{opacity:1;transform:translateX(0)}}
+.anim .photo>img.bg{transform:scale(1.1);transition:transform 7s cubic-bezier(.2,.7,.2,1)}
+.anim .on.photo>img.bg{transform:scale(1)}
+.anim .photo .txt{opacity:0;transform:translateY(18px);transition:opacity .7s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s}
+.anim .on.photo .txt{opacity:1;transform:none}
+.anim .polaroid{opacity:0;transform:translateY(-40px) rotate(16deg);transition:opacity .5s ease .6s,transform .8s cubic-bezier(.34,1.4,.64,1) .6s}
+.anim .on .polaroid{opacity:1;transform:rotate(4deg)}
+.anim .st{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s ease var(--d,.2s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,.2s)}
+.anim .on .st{opacity:1;transform:none}
+.anim .split div{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1) .35s}
+.anim .split div+div{transition-delay:.75s}
+.anim .on .split div{transform:none}
+.anim .rowbar .t i{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.anim .on .rowbar .t i{transform:none}
+.anim .hours div{transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.9,.3,1.2) var(--d,0s)}
+.anim .on .hours div{transform:none}
+.anim .heat i{transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1) var(--d,0s)}
+.anim .on .heat i{transform:none}
+.anim .map line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) var(--d,0s)}
+.anim .on .map line{stroke-dashoffset:0}
+.anim .map circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.8,.64,1) var(--d,0s)}
+.anim .on .map circle{transform:none}
+.anim .map text{opacity:0;transition:opacity .5s ease var(--d,0s)}
+.anim .on .map text{opacity:1}
+.anim .on .stamp{animation:thump .6s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes thump{0%{opacity:0;transform:scale(2.4) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:0}#pdog{transition:none}}
+@media(max-height:700px){.big{font-size:clamp(56px,18vw,90px)}.coll{min-height:360px}p{font-size:16px}}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+<div class="bars" id="bars"></div>
+<img id="pdog" src="stk/salto.png" alt="">
+<main class="deck" id="deck">
+
+<section class="s wine" data-ui="light" style="padding-bottom:calc(env(safe-area-inset-bottom,0px) + 126px)">
+  <p class="k">Fer &amp; Sergio, S.A. de C.V.</p>
+  <h1>Nuestro Wrapped 2026</h1>
+  <p>El informe anual de la mejor inversión que he hecho en mi vida.</p>
+  <p class="note">S.A. de C.V.: Sociedad de Amor, de Capital Variable.</p>
+  <div class="card st" style="margin-top:20px"><span class="note">Tiempo cotizando juntos, en vivo</span><b id="cov" style="font-size:clamp(18px,5.4vw,24px);margin-top:4px">…</b></div>
+  <img class="stk r bob" src="stk/globos.png" alt="" style="--w:min(56%,240px);--r:-4deg">
+  <div class="grow"></div>
+  <p class="note">Toca a la derecha para avanzar →</p>
+  <div class="ticker mono" aria-hidden="true"><div id="tick"></div></div>
+</section>
+
+<section class="s blush" data-ui="dark">
+  <p class="k">Antes de salir a bolsa</p>
+  <div class="big"><span data-n="3">3</span> años</div>
+  <h2 style="margin-top:8px">de amigos.</h2>
+  <p class="k" style="margin-top:10px">Desde enero de 2023</p>
+  <p>El periodo de <i>due diligence</i> más largo de la historia. Analicé muy bien la inversión antes de entrarle.</p>
+  <img class="stk r" src="stk/moteado.png" alt="" style="--w:150px;--r:5deg">
+  <div class="grow"></div>
+  <div class="cards"><div class="card st" style="background:rgba(29,5,16,.08)"><b>3 años y 1 mes</b>de amistad, de enero de 2023 al 28 de febrero de 2026. Con un cumpleaños de por medio.</div></div>
+</section>
+
+<section class="s photo" data-ui="light">
+  <img class="bg" src="fotos/p19.jpg" alt="Los dos abrazados en tu cumpleaños, tú con un ramo" style="object-position:50% 62%">
+  <img class="stk abs" src="stk/dona.png" alt="" style="top:calc(var(--top) + 52px);left:16px;--w:96px;--r:-10deg">
+  <div class="txt">
+    <p class="k">7 de noviembre de 2025 · Tu cumpleaños</p>
+    <h2>Las primeras flores</h2>
+    <p>Todavía como amigo. Y el letrero de atrás ya lo sabía: el amor puede esperar, el hambre no.</p>
+  </div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <img class="stk abs" src="stk/sueter.png" alt="" style="top:calc(var(--top) + 40px);right:24px;--w:58px;--r:12deg">
+  <p class="k">Material clasificado · esa misma noche</p>
+  <h2>El baile</h2>
+  <video class="vid" src="fotos/baile.mp4" poster="fotos/baile.jpg" controls playsinline preload="metadata"></video>
+  <div class="grow"></div>
+  <p class="note">Dale play. Con sonido, obvio.</p>
+</section>
+
+<section class="s photo" data-ui="light">
+  <img class="bg" src="fotos/p01.jpg" alt="Nuestra primera cita, de noche" style="object-position:40% 50%">
+  <div class="polaroid"><img src="fotos/p02.jpg" alt="Selfie con filtro de besos esa misma noche"><span>misma noche</span></div>
+  <div class="txt">
+    <p class="k">28 de febrero de 2026</p>
+    <h2>Nuestra primera cita</h2>
+    <p>Oficialmente: amigos. Extraoficialmente: ya se veía venir.</p>
+  </div>
+</section>
+
+<section class="s rose" data-ui="dark">
+  <p class="k">Marzo de 2026, la pretemporada</p>
+  <h2>Señales claras de compra</h2>
+  <div class="coll" style="grid-template-rows:1fr 1fr">
+    <figure class="st" style="grid-row:span 2"><img src="fotos/p07.jpg" alt="Fer con un ramo de rosas rojas" style="object-position:50% 60%"><figcaption><b>10 mar · CUCEA</b>Las primeras flores ya saliendo.</figcaption></figure>
+    <figure class="st"><img src="fotos/p03.jpg" alt="Selfie junto a la fuente" style="object-position:25% 50%"><figcaption><b>21 mar · Cine</b>Una película bien fea. Peor película, mejor compañía.</figcaption></figure>
+    <figure class="st"><img src="fotos/p04.jpg" alt="Beso frente al espejo en Vulcanos" style="object-position:50% 38%"><figcaption><b>30 mar · Vulcanos Pizza</b></figcaption></figure>
+  </div>
+</section>
+
+<section class="s photo" data-ui="light">
+  <img class="bg" src="fotos/p05.jpg" alt="Los dos en la playa de Colima" style="object-position:58% 50%">
+  <img class="stk abs" src="stk/flotador.png" alt="" style="top:calc(var(--top) + 56px);right:18px;--w:112px;--r:10deg">
+  <div class="txt">
+    <p class="k">1 de abril de 2026 · 4:00 pm · Playa de Colima</p>
+    <h1>Salida a bolsa</h1>
+    <p>Una carta en la playa y un sí. Desde ese día cotizamos juntos.</p>
+  </div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <p class="k">Tiempo en el mercado, en vivo</p>
+  <h2>Llevamos juntos</h2>
+  <div class="clock" aria-live="off">
+    <div class="st"><b id="cM">0</b><span>meses</span></div>
+    <div class="st"><b id="cD">0</b><span>días</span></div>
+    <div class="st"><b id="cH">0</b><span>horas</span></div>
+    <div class="st"><b id="cMi">0</b><span>minutos</span></div>
+    <div class="st"><b id="cS">0</b><span>segundos</span></div>
+    <div class="st" style="background:transparent;padding:4px 2px"><span>Días totales</span><b id="cT" style="font-size:clamp(28px,8vw,40px)">0</b></div>
+  </div>
+  <div class="grow"></div>
+  <div class="card st" style="margin-top:14px"><b id="known">Casi 4 años</b>conociéndonos, desde enero de 2023.</div>
+  <p class="note">Desde el 1 de abril de 2026 a las 4:00 pm. El contador no se detiene.</p>
+</section>
+
+<section class="s gold" data-ui="dark">
+  <p class="k">Volumen operado en WhatsApp</p>
+  <div class="big" id="vol">99,990</div>
+  <h2 style="font-size:clamp(20px,6vw,28px);margin-top:6px">mensajes en 244 días</h2>
+  <p>Unos 410 al día. Nos faltan <b>10</b> para los 100 mil, así que el próximo "te amo" ya cuenta.</p>
+  <div class="fig" id="cum"><svg></svg><img class="runner" id="runner" src="stk/globo.png" alt=""></div>
+  <p class="note">Mensajes acumulados desde el 7 de abril, el inicio del chat exportado.</p>
+</section>
+
+<section class="s wine" data-ui="light">
+  <p class="k">Racha de operación</p>
+  <div class="big" style="font-size:clamp(52px,17vw,90px)"><span data-n="244" data-ms="1300">244</span> de 244</div>
+  <p>días seguidos hablándonos. Ni uno solo sin escribirnos.</p>
+  <div class="heat" id="heat"></div>
+  <img class="stk walk" src="stk/larguito.png" alt="" style="--w:min(78%,330px)">
+  <div class="grow"></div>
+  <p class="note">Cada cuadrito es un día; entre más rosa, más mensajes. El récord, en dorado: 17 de abril, con 1,079 mensajes. Una racha larguísima, como él.</p>
+</section>
+
+<section class="s rose" data-ui="dark">
+  <p class="k">La palabra que más nos dijimos</p>
+  <div class="big">amor</div>
+  <h2 style="margin-top:6px"><span data-n="5766">5,766</span> veces</h2>
+  <div class="split"><div style="flex:3196;background:var(--dark);color:#fff">Sergio&nbsp;<span data-n="3196">3,196</span></div><div style="flex:2570;background:#fff;color:var(--dark)">Fer&nbsp;<span data-n="2570">2,570</span></div></div>
+  <img class="stk" src="stk/pareja.png" alt="" style="--w:min(60%,240px);--dl:1.1s">
+  <div class="grow"></div>
+  <div class="cards">
+    <div class="card st">Le siguen <b style="display:inline;font-size:18px">amo, neta, niña y vida</b>. Y tu favorita después de "amor" es "neta": 1,003 veces.</div>
+  </div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <p class="k">Dividendos pagados</p>
+  <div class="big" data-n="2772">2,772</div>
+  <h2 style="margin-top:6px">"te amo"</h2>
+  <div class="split"><div style="flex:1723;background:var(--rose);color:var(--dark)">Sergio&nbsp;<span data-n="1723">1,723</span></div><div style="flex:1049;background:#fff;color:var(--dark)">Fer&nbsp;<span data-n="1049">1,049</span></div></div>
+  <img class="stk r" src="stk/corazon.png" alt="" style="--w:96px;--r:6deg;--dl:1s">
+  <div class="grow"></div>
+  <div class="cards">
+    <div class="card st"><b>285 veces</b>me contestaste "te amo más". La disputa sigue en tribunales y no pienso perderla.</div>
+    <div class="card st"><b>19 en un mensaje</b>Récord de "te amo" en un solo mensaje: yo, el 5 de diciembre.</div>
+  </div>
+</section>
+
+<section class="s blush" data-ui="dark">
+  <p class="k">Cartera de apodos</p>
+  <h2>Cómo te digo</h2>
+  <div class="rows" id="nick"></div>
+  <img class="stk r" src="stk/corazones.png" alt="" style="--w:150px;--r:-4deg;--dl:1.2s">
+  <div class="grow"></div>
+  <div class="cards"><div class="card st" style="background:rgba(29,5,16,.08)">Y tú a mí: <b style="display:inline;font-size:18px">amor</b> 2,570 veces, bebé 75 y "Sergio" 295. Cuando me dices Sergio ya sé que algo hice.</div></div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <p class="k">Horario de mayor operación</p>
+  <h2>A las 10 de la noche</h2>
+  <p><span data-n="10077">10,077</span> mensajes a esa hora. La bolsa de nosotros abre de verdad cuando todos se van a dormir.</p>
+  <div class="hours" id="hours"></div>
+  <div class="hlab"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div>
+  <img class="stk r" src="stk/camita.png" alt="" style="--w:118px;--dl:1.3s">
+  <div class="grow"></div>
+  <div class="cards">
+    <div class="card st"><b>21 segundos</b>Lo que tarda cada uno en contestarle al otro, en mediana. Los dos. Exactamente igual.</div>
+  </div>
+</section>
+
+<section class="s gold" data-ui="dark">
+  <img class="stk abs" src="stk/colita.png" alt="" style="top:calc(var(--top) + 34px);right:14px;--w:86px;--r:8deg">
+  <p class="k">Estado de resultados</p>
+  <h2 style="padding-right:84px">Las otras cifras</h2>
+  <div class="stmt">
+    <div class="st"><span>Stickers emitidos</span><b data-n="16736">16,736</b><small>Yo mandé 12,621. Política monetaria expansiva, lo sé.</small></div>
+    <div class="st"><span>Jajajas</span><b data-n="6180">6,180</b><small>Tú 3,947, yo 2,233. El más largo: 111 letras, mío, el 25 de junio.</small></div>
+    <div class="st"><span>Fotos</span><b data-n="860">860</b><small>577 tuyas.</small></div>
+    <div class="st"><span>Audios y videonotas</span><b data-n="498">498</b><small>Tú, los audios (255). Yo, las videonotas (149).</small></div>
+    <div class="st"><span>"Buenos días" primero</span><b><span data-n="169">169</span> de 244</b><small>Los días en que yo te escribí antes.</small></div>
+    <div class="st"><span>Emoji favorito</span><b>❤️ · 😔</b><small>El mío, el corazón (230). El tuyo, la carita triste (110), no sé por qué.</small></div>
+    <div class="st"><span>Palabras escritas</span><b data-n="343896" data-ms="1600">343,896</b><small>Casi un Don Quijote completo, pero más cursi.</small></div>
+  </div>
+</section>
+
+<section class="s blush" data-ui="dark">
+  <p class="k">Segundo trimestre · abril a junio</p>
+  <h2>El 2T más fuerte de la historia</h2>
+  <div class="coll">
+    <figure class="st"><img src="fotos/p06.jpg" alt="Selfie de noche en Comala"><figcaption><b>2 abr</b>Comala, Colima</figcaption></figure>
+    <figure class="st"><img src="fotos/p08.jpg" alt="Atardecer en Amatitán" style="object-position:72% 75%"><figcaption><b>1 may</b>Amatitán</figcaption></figure>
+    <figure class="st wide"><img src="fotos/p09.jpg" alt="Beso afuera de la universidad" style="object-position:58% 50%"><figcaption><b>23 may</b>Tus fotos de graduación</figcaption></figure>
+    <figure class="st"><img src="fotos/p10.jpg" alt="Selfie con filtro de besos en el stand-up" style="object-position:50% 35%"><figcaption><b>7 jun</b>Stand-up de Ricardo O'Farrill</figcaption></figure>
+    <figure class="st"><img src="fotos/p11.jpg" alt="Los dos frente a los agaves" style="object-position:50% 60%"><figcaption><b>21 jun</b>Tequila, Cantaritos El Güero</figcaption></figure>
+  </div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <img class="stk abs" src="stk/pelota.png" alt="" style="top:calc(var(--top) + 30px);right:12px;--w:104px;--r:-6deg">
+  <p class="k">Segundo semestre</p>
+  <h2 style="padding-right:92px">Más estadios, más luchas, más fiestas</h2>
+  <div class="coll" style="grid-template-rows:1fr 1fr">
+    <figure class="st wide"><img src="fotos/p12.jpg" alt="Selfie en las gradas del estadio de los Charros" style="object-position:55% 40%"><figcaption><b>12 ago</b>Primera vez en el estadio de los Charros de Jalisco</figcaption></figure>
+    <figure class="st"><img src="fotos/p15.jpg" alt="Selfie en la lucha libre" style="object-position:65% 50%"><figcaption><b>26 sep</b>Lucha libre en Colima</figcaption></figure>
+    <figure class="st"><img src="fotos/p17.jpg" alt="Beso de gala bajo los árboles" style="object-position:50% 70%"><figcaption><b>23 oct</b>Tu noche de graduación</figcaption></figure>
+  </div>
+</section>
+
+<section class="s photo" data-ui="light">
+  <img class="bg" src="fotos/p14.jpg" alt="Fer con toga, el koala gigante y un ramo" style="object-position:50% 72%">
+  <div class="polaroid"><img src="fotos/p13.jpg" alt="Los dos en el pasto el día de la ceremonia" style="object-position:46% 70%"><span>9 sep</span></div>
+  <div class="txt">
+    <p class="k">9 de septiembre de 2026 · Logro desbloqueado</p>
+    <h2>Licenciada en Administración Financiera y Sistemas</h2>
+    <p>Mi socia mayoritaria ya es licenciada. Nunca había estado tan orgulloso de alguien.</p>
+  </div>
+</section>
+
+<section class="s photo" data-ui="light">
+  <img class="bg" src="fotos/p16.jpg" alt="Los dos con jersey de los Charros" style="object-position:50% 55%">
+  <div class="txt">
+    <p class="k">13 de octubre de 2026 · Estadio de los Charros</p>
+    <h2>El mejor cumpleaños de mi vida</h2>
+    <p>Toda mi vida odié mi cumpleaños. Este me la pasé increíble, y fue todo gracias a ti.</p>
+  </div>
+</section>
+
+<section class="s wine" data-ui="light">
+  <p class="k">Portafolio de destinos</p>
+  <h2>Más de <span data-n="1000">1,000</span> km juntos</h2>
+  <p>Saliendo siempre de Guadalajara, donde quedaron el cine, la pizza, los Charros y tu graduación.</p>
+  <div class="map" id="map"><svg></svg><img class="stk abs" src="stk/ojitos.png" alt="" style="left:0;bottom:0;--w:84px;--dl:1.6s"></div>
+  <p class="note">Mapa de rutas, no a escala. Kilómetros por carretera, aproximados.</p>
+</section>
+
+<section class="s paper" data-ui="dark">
+  <p class="k">Carta del director a la accionista</p>
+  <div class="letter" id="letter">
+    <p class="st">Fernandita Abigail:</p>
+    <p class="st">Corazoncito precioso, no tengo palabras para decirte ni para demostrarte lo mucho que te amo. Cada día despierto sonriendo, sabiendo que te tengo a ti.</p>
+    <p class="st">Sé que no todo es color de rosa. Hay días en que uno de los dos anda mal y días en que le toca al otro, pero siempre sé que te tengo a ti, aunque me esté llevando la chingada. Y espero que tú sepas que haré cualquier cosa por ti, bombón.</p>
+    <p class="st">Lo único que te puedo decir es:</p>
+    <p class="st" style="font-size:1.35em;font-weight:700">Gracias. Te amo ❤️</p>
+  </div>
+  <div class="sign letter st">Sergio</div>
+</section>
+
+<section class="s rose" data-ui="dark" id="contract">
+  <p class="k">Asamblea extraordinaria de socios</p>
+  <h2>Contrato de renovación</h2>
+  <div class="clause pre">Las partes, Fer y Sergio, acuerdan renovar esta sociedad <b>por tiempo indefinido</b>, con dividendos diarios en forma de "te amo", abrazos sin límite y la cláusula de "te amo más" sujeta a disputa permanente.</div>
+  <p class="pre" style="font-weight:700">¿Renuevas?</p>
+  <div class="btns"><button type="button" id="yes1">Sí, renuevo</button><button type="button" id="yes2">Sí, pero con más besos</button></div>
+  <div class="done">
+    <div class="stamp">Contrato renovado ✓</div>
+    <div class="finalwrap">
+      <div class="final"><img src="fotos/p18.jpg" alt="Los dos bajo una sombrilla roja" style="object-position:50% 40%"></div>
+      <img class="stk abs" src="stk/pareja.png" alt="" style="right:-8px;bottom:-18px;--w:118px;--r:8deg;--dl:.6s">
+    </div>
+    <p style="font-weight:700;font-size:20px">Te amo, Fer. Vamos por el siguiente informe anual.</p>
+    <p class="note" id="mini"></p>
+  </div>
+</section>
+
+</main>
+<button class="nav prev" id="prev" aria-label="Anterior">‹</button>
+<button class="nav next" id="next" aria-label="Siguiente">›</button>
+<canvas id="fx"></canvas>
+</div>
+
+<script>
+{
+const DAILY=[506,426,726,527,696,504,508,492,600,751,1079,311,621,609,598,990,869,914,161,206,810,404,609,703,114,648,208,647,426,505,781,853,152,804,357,440,457,288,462,292,667,655,684,656,564,833,115,632,382,345,492,594,260,923,63,482,826,376,810,627,63,819,463,731,309,629,786,218,634,443,369,579,212,595,261,481,556,367,768,676,921,82,132,222,537,423,649,340,453,247,616,526,320,506,515,85,581,583,525,324,290,722,202,532,561,466,292,392,395,280,393,581,441,343,681,496,303,117,381,438,246,407,526,135,318,404,519,289,475,267,235,423,383,362,464,499,527,363,239,496,428,475,789,357,163,421,302,293,568,414,552,115,46,384,437,231,434,819,236,175,439,321,122,584,438,168,65,287,277,318,516,359,177,221,267,398,446,332,461,160,81,215,316,370,321,281,238,159,233,241,537,211,367,172,300,341,389,533,370,327,353,193,452,273,342,282,264,126,103,337,380,472,377,230,171,67,331,478,522,533,393,138,163,305,333,390,231,284,164,147,187,392,425,460,273,48,114,284,377,383,287,333,41,86];
+const HOURS=[1446,211,4,0,20,29,169,1880,3504,4387,4543,4963,6119,5857,6132,6032,5862,5242,5839,5796,6390,8625,10077,6863];
+const NICK=[["mi niña",997],["mi vida",863],["hermosa",735],["preciosa",614],["bombón",443],["corazón",387],["chula",323],["amorcito",240],["princesa",114]];
+const fmt=n=>n.toLocaleString('es-MX');
+const $=s=>document.querySelector(s);
+const deck=$('#deck'),stage=$('#stage'),slides=[...deck.children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)stage.classList.add('anim');
+let idx=-1;
+
+// stagger delays for lists that slide in
+document.querySelectorAll('.st').forEach(el=>{
+  const sibs=[...el.parentNode.children].filter(c=>c.classList.contains('st'));
+  const step=el.closest('.letter')||el.classList.contains('sign')?.45:.09;
+  el.style.setProperty('--d',(.25+sibs.indexOf(el)*step).toFixed(2)+'s');
+});
+
+// count-ups
+function countUp(el){
+  const to=+el.dataset.n,D=+(el.dataset.ms||1200);if(reduce||!to)return;
+  const t0=performance.now();cancelAnimationFrame(el._r);
+  const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(to*e));if(p<1)el._r=requestAnimationFrame(f)};
+  el.textContent='0';el._r=requestAnimationFrame(f);
+}
+
+$('#bars').innerHTML=slides.map(()=>'<i></i>').join('');
+const bars=[...$('#bars').children],pdog=$('#pdog');
+function placeDog(){const W=stage.clientWidth,n=slides.length,x=14+(W-28)*(idx+.5)/n-17;pdog.style.transform=`translateX(${x}px)`}
+function paint(i){
+  if(i===idx)return;idx=i;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===idx));
+  bars.forEach((b,k)=>b.classList.toggle('on',k<=idx));
+  stage.classList.toggle('dark-ui',slides[idx].dataset.ui==='dark');
+  document.querySelectorAll('video').forEach(v=>{if(!slides[idx].contains(v))v.pause()});
+  $('#prev').hidden=idx===0;$('#next').hidden=idx===slides.length-1;
+  placeDog();
+  const sl=slides[idx];
+  sl.querySelectorAll('[data-n]').forEach(countUp);
+  if(sl.contains(cumEl))animCum();
+}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})}
+deck.addEventListener('scroll',()=>paint(Math.round(deck.scrollLeft/deck.clientWidth)),{passive:true});
+deck.addEventListener('click',e=>{if(e.target.closest('button,a,video'))return;const r=deck.getBoundingClientRect();go(e.clientX-r.left<r.width*.33?idx-1:idx+1)});
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+const roS=new ResizeObserver(placeDog);roS.observe(stage);
+
+// ticker
+const tk='AMOR ▲ 5,766   ·   TE AMO ▲ 2,772   ·   MENSAJES 99,990   ·   RACHA 244/244   ·   STICKERS 16,736   ·   RESPUESTA 21 s   ·   "TE AMO MÁS" 285   ·   ';
+$('#tick').textContent=tk+tk;
+
+// live clock since 1 abr 2026 4:00 pm (CDMX, UTC-6)
+const T0=Date.UTC(2026,3,1,22,0,0),OFF=6*3600e3;
+function addM(k){const d=new Date(T0-OFF);d.setUTCMonth(d.getUTCMonth()+k);return d.getTime()+OFF}
+function tickClock(){
+  const now=Date.now();let m=0;while(addM(m+1)<=now)m++;
+  let s=Math.max(0,Math.floor((now-addM(m))/1000));
+  const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const mi=Math.floor(s/60);s-=mi*60;
+  $('#cM').textContent=m;$('#cD').textContent=d;$('#cH').textContent=h;$('#cMi').textContent=mi;$('#cS').textContent=s;
+  $('#cT').textContent=fmt(Math.floor((now-T0)/864e5));
+  const z=v=>String(v).padStart(2,'0');$('#cov').textContent=`${m} meses, ${d} días y ${z(h)}:${z(mi)}:${z(s)}`;
+  $('#mini').textContent=`Llevamos ${m} meses, ${d} días, ${h} horas, ${mi} minutos y ${s} segundos. Y contando.`;
+}
+tickClock();setInterval(tickClock,1000);
+{const n=new Date(Date.now()-OFF),mm=(n.getUTCFullYear()-2023)*12+n.getUTCMonth(),y=Math.floor(mm/12),r=mm%12;
+ $('#known').textContent=`${y} años${r?` y ${r} ${r===1?'mes':'meses'}`:''}`;}
+
+// cumulative chart: the line draws itself and the salchicha rides its tip
+const cumEl=$('#cum'),cumSvg=cumEl.querySelector('svg'),runner=$('#runner'),vol=$('#vol');
+let acc=0;const CUM=DAILY.map(v=>acc+=v);
+const MON=[["abr",0],["jun",55],["ago",116],["oct",177],["dic",238]];
+let cumP=1,cumR=0;
+function drawCum(){
+  const W=cumEl.clientWidth,H=cumEl.clientHeight;if(!W||!H)return;
+  const L=4,R=W-6,T=40,B=H-24,maxY=100000,N=CUM.length;
+  const x=i=>L+(R-L)*i/(N-1),y=v=>B-(B-T)*v/maxY;
+  const n=Math.max(1,Math.round(cumP*(N-1)));
+  const pts=CUM.slice(0,n+1).map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  cumSvg.innerHTML=`
+   <line x1="${L}" x2="${R}" y1="${y(maxY)}" y2="${y(maxY)}" stroke="#2a0714" stroke-dasharray="5 5" stroke-width="1.5"/>
+   <text x="${L}" y="${y(maxY)-8}">Meta: 100,000</text>
+   <polygon points="${L},${B} ${pts} ${x(n).toFixed(1)},${B}" fill="#2a0714" opacity=".9"/>
+   <polyline points="${pts}" fill="none" stroke="#ff3e78" stroke-width="3" stroke-linejoin="round"/>
+   <circle cx="${x(n)}" cy="${y(CUM[n])}" r="6" fill="#ff3e78" stroke="#ffc94a" stroke-width="3"/>
+   ${MON.map(([t,i])=>`<text x="${x(i)}" y="${H-4}" text-anchor="${i===0?'start':i>200?'end':'middle'}">${t}</text>`).join('')}
+   <line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#2a0714" stroke-width="1"/>`;
+  const rw=runner.offsetWidth||92,rh=runner.offsetHeight||65;
+  runner.style.transform=`translate(${(x(n)-rw*.92).toFixed(1)}px,${(y(CUM[n])-rh*.78).toFixed(1)}px)`;
+}
+function animCum(){
+  if(reduce){cumP=1;drawCum();return}
+  cancelAnimationFrame(cumR);const t0=performance.now(),D=2600;
+  const f=t=>{const p=Math.min(1,(t-t0)/D);cumP=1-Math.pow(1-p,2.2);drawCum();
+    vol.textContent=fmt(CUM[Math.max(1,Math.round(cumP*(CUM.length-1)))]);if(p<1)cumR=requestAnimationFrame(f)};
+  cumP=0;drawCum();cumR=requestAnimationFrame(f);
+}
+const roC=new ResizeObserver(drawCum);roC.observe(cumEl);
+
+// heat grid: months abr..dic, days 1..31; cells pop in day by day
+const MN=['abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const D0=Date.UTC(2026,3,7),maxD=Math.max(...DAILY);
+$('#heat').innerHTML=MN.map((n,mi)=>{
+  const mo=3+mi,len=new Date(Date.UTC(2026,mo+1,0)).getUTCDate();
+  let cells='';
+  for(let d=1;d<=31;d++){
+    if(d>len){cells+='<span></span>';continue}
+    const k=Math.round((Date.UTC(2026,mo,d)-D0)/864e5);
+    if(k<0||k>=DAILY.length){cells+='<i></i>';continue}
+    const v=DAILY[k],p=Math.round(18+82*Math.sqrt(v/maxD));
+    cells+=`<i class="${v===maxD?'top':''}" style="background:color-mix(in srgb,#ff3e78 ${p}%,#3d0b1e);--d:${(.3+k*.005).toFixed(3)}s" title="${d} ${n}: ${fmt(v)} mensajes"></i>`;
+  }
+  return `<div class="row"><b>${n}</b>${cells}</div>`;
+}).join('');
+
+// nicknames
+const nmax=NICK[0][1];
+$('#nick').innerHTML=NICK.map(([t,v],i)=>`<div class="rowbar"><span>${t}</span><div class="t"><i style="width:${(100*v/nmax).toFixed(1)}%;--d:${(.25+i*.09).toFixed(2)}s"></i></div><em data-n="${v}">${fmt(v)}</em></div>`).join('');
+
+// hours
+const hmax=Math.max(...HOURS);
+$('#hours').innerHTML=HOURS.map((v,h)=>`<div class="${h===22?'pk':''}" style="height:${Math.max(1.5,100*v/hmax).toFixed(1)}%;--d:${(.2+h*.04).toFixed(2)}s" title="${h}:00 · ${fmt(v)}"></div>`).join('');
+
+// route map: schematic lines out of Guadalajara, drawn one after another
+const mapEl=$('#map'),mapSvg=mapEl.querySelector('svg');
+function drawMap(){
+  const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;
+  const hx=W*.56,top=34,mid=H*.52,bot=H-34;
+  const S={gdl:[hx,top],ama:[W*.38,top],teq:[W*.12,top],col:[hx,mid],com:[W*.3,mid],pla:[hx,bot]};
+  const line=(a,b,d)=>{const len=Math.hypot(S[b][0]-S[a][0],S[b][1]-S[a][1]).toFixed(1);
+    return `<line x1="${S[a][0]}" y1="${S[a][1]}" x2="${S[b][0]}" y2="${S[b][1]}" stroke="#ff3e78" stroke-width="6" stroke-linecap="round" style="--len:${len};--d:${d}s"/>`};
+  const pin=(k,d,big)=>`<circle cx="${S[k][0]}" cy="${S[k][1]}" r="${big?11:8}" fill="${big?'#ffc94a':'#fff'}" stroke="#2a0714" stroke-width="4" style="--d:${d}s"/>`;
+  const lab=(x,y,a,n,t,d)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-weight:700;font-size:14px;--d:${d}s">${n}</text><text x="${x}" y="${y+17}" text-anchor="${a}" opacity=".8" style="--d:${d}s">${t}</text>`;
+  const km=(x,y,a,t,d)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:#ffc94a;--d:${d}s">${t}</text>`;
+  mapSvg.innerHTML=line('gdl','teq',.4)+line('gdl','pla',1.2)+line('col','com',1.9)
+   +km((S.gdl[0]+S.ama[0])/2,top-14,'middle','≈ 40 km',.9)+km((S.ama[0]+S.teq[0])/2,top-14,'middle','≈ 20 km',1.2)
+   +km(hx+14,(top+mid)/2,'start','≈ 200 km',1.7)+km((S.col[0]+S.com[0])/2,mid-14,'middle','≈ 10 km',2.4)+km(hx+14,(mid+bot)/2,'start','≈ 55 km',2.1)
+   +pin('gdl',.2,1)+pin('ama',.9)+pin('teq',1.3)+pin('col',1.8)+pin('pla',2.2)+pin('com',2.6)
+   +lab(hx+18,top+5,'start','Guadalajara','casa base',.3)
+   +lab(S.ama[0],top+30,'middle','Amatitán','1 may',1)+lab(S.teq[0],top+30,'middle','Tequila','21 jun',1.4)
+   +lab(S.col[0]+18,mid+5,'start','Colima','26 sep, lucha libre',1.9)+lab(S.com[0],mid+30,'middle','Comala','2 abr',2.7)
+   +lab(S.pla[0]+18,bot+5,'start','Playa de Colima','1 abr, el sí',2.3);
+}
+const roM=new ResizeObserver(drawMap);roM.observe(mapEl);
+
+// renewal: hearts and paw prints rain down
+const fx=$('#fx'),ctx=fx.getContext('2d');
+function heart(x,y,r){ctx.beginPath();ctx.moveTo(x,y+r*.3);ctx.bezierCurveTo(x,y-r*.3,x-r,y-r*.3,x-r,y+r*.2);ctx.bezierCurveTo(x-r,y+r*.7,x,y+r,x,y+r*1.2);ctx.bezierCurveTo(x,y+r,x+r,y+r*.7,x+r,y+r*.2);ctx.bezierCurveTo(x+r,y-r*.3,x,y-r*.3,x,y+r*.3);ctx.fill()}
+function paw(x,y,r){ctx.beginPath();ctx.ellipse(x,y+r*.35,r*.55,r*.45,0,0,7);ctx.fill();[[-.62,-.15],[-.24,-.55],[.24,-.55],[.62,-.15]].forEach(([a,b])=>{ctx.beginPath();ctx.ellipse(x+a*r,y+b*r,r*.2,r*.26,0,0,7);ctx.fill()})}
+function rain(){
+  if(reduce)return;
+  const dpr=devicePixelRatio||1,W=fx.width=stage.clientWidth*dpr,H=fx.height=stage.clientHeight*dpr;
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const cols=['#ff3e78','#ffc94a','#ffffff','#2a0714','#8a4b2a'];
+  const P=Array.from({length:100},()=>({x:rnd()*W,y:-rnd()*H*.7,v:(2+rnd()*4)*dpr,r:(7+rnd()*10)*dpr,w:rnd()*6,c:cols[Math.floor(rnd()*cols.length)],p:rnd()<.4}));
+  const t0=performance.now();
+  (function f(t){
+    ctx.clearRect(0,0,W,H);
+    P.forEach(q=>{q.y+=q.v;q.x+=Math.sin(t/400+q.w);ctx.fillStyle=q.c;(q.p?paw:heart)(q.x,q.y,q.r)});
+    if(t-t0<4500)requestAnimationFrame(f);else ctx.clearRect(0,0,W,H);
+  })(t0);
+}
+function renew(){const c=$('#contract');c.classList.add('signed');c.scrollTop=0;rain()}
+$('#yes1').onclick=renew;$('#yes2').onclick=renew;
+
+paint(0);
+}
+</script>
+</body>
+</html>
