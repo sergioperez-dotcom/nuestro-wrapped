@@ -172,10 +172,8 @@ canvas#fx{position:absolute;inset:0;z-index:7;pointer-events:none;width:100%;hei
 .anim .on .heat i{transform:none}
 .anim .map line{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1) var(--d,0s)}
 .anim .on .map line{stroke-dashoffset:0}
-.anim .map circle{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.8,.64,1) var(--d,0s)}
-.anim .on .map circle{transform:none}
-.anim .map text{opacity:0;transition:opacity .5s ease var(--d,0s)}
-.anim .on .map text{opacity:1}
+.anim .map .pts{opacity:0;transition:opacity .6s ease .25s}
+.anim .on .map .pts{opacity:1}
 .anim .on .stamp{animation:thump .6s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes thump{0%{opacity:0;transform:scale(2.4) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:0}#pdog{transition:none}}
@@ -381,9 +379,9 @@ canvas#fx{position:absolute;inset:0;z-index:7;pointer-events:none;width:100%;hei
   </div>
 </section>
 
-<section class="s photo" data-ui="light">
+<section class="s photo toptxt" data-ui="light">
   <img class="bg" src="fotos/p14.jpg" alt="Fer con toga, el koala gigante y un ramo" style="object-position:50% 72%">
-  <div class="polaroid"><img src="fotos/p13.jpg" alt="Los dos en el pasto el día de la ceremonia" style="object-position:46% 70%"><span>9 sep</span></div>
+  <div class="polaroid" style="top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);right:12px;width:30%"><img src="fotos/p13.jpg" alt="Los dos en el pasto el día de la ceremonia" style="object-position:46% 70%"><span>9 sep</span></div>
   <div class="txt">
     <p class="k">9 de septiembre de 2026 · Logro desbloqueado</p>
     <h2>Licenciada en Administración Financiera y Sistemas</h2>
@@ -402,7 +400,7 @@ canvas#fx{position:absolute;inset:0;z-index:7;pointer-events:none;width:100%;hei
 
 <section class="s wine" data-ui="light">
   <p class="k">Portafolio de destinos</p>
-  <h2>Más de <span data-n="1000">1,000</span> km juntos</h2>
+  <h2>Más de 1,000 km juntos</h2>
   <p>Saliendo siempre de Guadalajara, donde quedaron el cine, la pizza, los Charros y tu graduación.</p>
   <div class="map" id="map"><svg></svg><img class="stk abs" src="stk/ojitos.png" alt="" style="left:0;bottom:0;--w:84px;--dl:1.6s"></div>
   <p class="note">Mapa de rutas, no a escala. Kilómetros por carretera, aproximados.</p>
@@ -569,23 +567,27 @@ $('#hours').innerHTML=HOURS.map((v,h)=>`<div class="${h===22?'pk':''}" style="he
 
 // route map: schematic lines out of Guadalajara, drawn one after another
 const mapEl=$('#map'),mapSvg=mapEl.querySelector('svg');
+let mapKey='';
 function drawMap(){
   const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W||!H)return;
+  const key=Math.round(W)+'x'+Math.round(H);if(key===mapKey)return;mapKey=key;
   const hx=W*.56,top=34,mid=H*.52,bot=H-34;
   const S={gdl:[hx,top],ama:[W*.38,top],teq:[W*.12,top],col:[hx,mid],com:[W*.3,mid],pla:[hx,bot]};
   const line=(a,b,d)=>{const len=Math.hypot(S[b][0]-S[a][0],S[b][1]-S[a][1]).toFixed(1);
     return `<line x1="${S[a][0]}" y1="${S[a][1]}" x2="${S[b][0]}" y2="${S[b][1]}" stroke="#ff3e78" stroke-width="6" stroke-linecap="round" style="--len:${len};--d:${d}s"/>`};
-  const pin=(k,d,big)=>`<circle cx="${S[k][0]}" cy="${S[k][1]}" r="${big?11:8}" fill="${big?'#ffc94a':'#fff'}" stroke="#2a0714" stroke-width="4" style="--d:${d}s"/>`;
-  const lab=(x,y,a,n,t,d)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-weight:700;font-size:14px;--d:${d}s">${n}</text><text x="${x}" y="${y+17}" text-anchor="${a}" opacity=".8" style="--d:${d}s">${t}</text>`;
-  const km=(x,y,a,t,d)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:#ffc94a;--d:${d}s">${t}</text>`;
-  mapSvg.innerHTML=line('gdl','teq',.4)+line('gdl','pla',1.2)+line('col','com',1.9)
-   +km((S.gdl[0]+S.ama[0])/2,top-14,'middle','≈ 40 km',.9)+km((S.ama[0]+S.teq[0])/2,top-14,'middle','≈ 20 km',1.2)
-   +km(hx+14,(top+mid)/2,'start','≈ 200 km',1.7)+km((S.col[0]+S.com[0])/2,mid-14,'middle','≈ 10 km',2.4)+km(hx+14,(mid+bot)/2,'start','≈ 55 km',2.1)
-   +pin('gdl',.2,1)+pin('ama',.9)+pin('teq',1.3)+pin('col',1.8)+pin('pla',2.2)+pin('com',2.6)
-   +lab(hx+18,top+5,'start','Guadalajara','casa base',.3)
-   +lab(S.ama[0],top+30,'middle','Amatitán','1 may',1)+lab(S.teq[0],top+30,'middle','Tequila','21 jun',1.4)
-   +lab(S.col[0]+18,mid+5,'start','Colima','26 sep, lucha libre',1.9)+lab(S.com[0],mid+30,'middle','Comala','2 abr',2.7)
-   +lab(S.pla[0]+18,bot+5,'start','Playa de Colima','1 abr, el sí',2.3);
+  const pin=(k,big)=>`<circle cx="${S[k][0]}" cy="${S[k][1]}" r="${big?11:8}" fill="${big?'#ffc94a':'#fff'}" stroke="#2a0714" stroke-width="4"/>`;
+  const lab=(x,y,a,n,t)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-weight:700;font-size:14px">${n}</text><text x="${x}" y="${y+17}" text-anchor="${a}" opacity=".8">${t}</text>`;
+  const km=(x,y,a,t)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:#ffc94a">${t}</text>`;
+  mapSvg.innerHTML=line('gdl','teq',.6)+line('gdl','pla',1.1)+line('col','com',1.8)
+   +'<g class="pts">'
+   +km((S.gdl[0]+S.ama[0])/2,top-14,'middle','≈ 40 km')+km((S.ama[0]+S.teq[0])/2,top-14,'middle','≈ 20 km')
+   +km(hx+14,(top+mid)/2,'start','≈ 200 km')+km((S.col[0]+S.com[0])/2,mid-14,'middle','≈ 10 km')+km(hx+14,(mid+bot)/2,'start','≈ 55 km')
+   +pin('ama')+pin('teq')+pin('col')+pin('com')+pin('pla')+pin('gdl',1)
+   +lab(hx+18,top+5,'start','Guadalajara','casa base')
+   +lab(S.ama[0],top+30,'middle','Amatitán','1 may')+lab(S.teq[0],top+30,'middle','Tequila','21 jun')
+   +lab(S.col[0]+18,mid+5,'start','Colima','26 sep, lucha libre')+lab(S.com[0],mid+30,'middle','Comala','2 abr')
+   +lab(S.pla[0]+18,bot+5,'start','Playa de Colima','1 abr, el sí')
+   +'</g>';
 }
 const roM=new ResizeObserver(drawMap);roM.observe(mapEl);
 
